@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090002">
+<title>Shaurya Pratap | Cricket Analysis</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    font-family:Arial,Helvetica,sans-serif;
+    color:white;
+    background:
+    radial-gradient(ellipse at top,#650016 0%,transparent 55%),
+    radial-gradient(ellipse at bottom,#35000b,transparent 55%),
+    #050204;
+}
+
+/* PREMIUM ROYAL CARD */
+
+.card{
+    position:relative;
+    width:100%;
+    max-width:410px;
+    padding:28px 19px 23px;
+    text-align:center;
+    border:2px solid #ff2949;
+    border-radius:24px;
+    background:
+    radial-gradient(ellipse at top,#39000f,transparent 55%),
+    linear-gradient(160deg,#1b050b,#080406 65%,#21050d);
+    box-shadow:
+    0 0 15px #ff003c70,
+    0 0 50px #ff003c25,
+    inset 0 0 30px #ff003c10;
+    animation:borderGlow 3s infinite alternate;
+}
+
+/* ROYAL CORNERS */
+
+.corner{
+    position:absolute;
+    width:35px;
+    height:35px;
+    border-color:#ffd17a;
+    border-style:solid;
+    border-width:0;
+    pointer-events:none;
+}
+
+.tl{
+    top:8px;
+    left:8px;
+    border-top-width:2px;
+    border-left-width:2px;
+    border-radius:12px 0 0 0;
+}
+
+.tr{
+    top:8px;
+    right:8px;
+    border-top-width:2px;
+    border-right-width:2px;
+    border-radius:0 12px 0 0;
+}
+
+.bl{
+    bottom:8px;
+    left:8px;
+    border-bottom-width:2px;
+    border-left-width:2px;
+    border-radius:0 0 0 12px;
+}
+
+.br{
+    bottom:8px;
+    right:8px;
+    border-bottom-width:2px;
+    border-right-width:2px;
+    border-radius:0 0 12px 0;
+}
+
+/* TOP LABEL */
+
+.royal{
+    display:inline-block;
+    padding:8px 17px;
+    border:1px solid #d8ac6055;
+    border-radius:30px;
+    background:#d8ac600c;
+    color:#ffd996;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2.5px;
+}
+
+/* LOGO */
+
+.logo-ring{
+    position:relative;
+    width:150px;
+    height:150px;
+    margin:24px auto 20px;
+    padding:5px;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,#ffe6a7,#ff1744,#d4a14a
+    );
+    box-shadow:
+    0 0 20px #ff174480,
+    0 0 45px #ff174440;
+}
+
+.logo-ring::before{
+    content:"";
+    position:absolute;
+    inset:-7px;
+    border:2px solid transparent;
+    border-top-color:#ff2949;
+    border-bottom-color:#ffd17a;
+    border-radius:50%;
+    animation:spin 4s linear infinite;
+    pointer-events:none;
+}
+
+.logo{
+    position:relative;
+    z-index:2;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #100207;
+}
+
+.fallback{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:#160308;
+    color:#ffd17a;
+    font-size:45px;
+    font-weight:900;
+}
+
+/* CHANNEL NAME */
+
+h1{
+    font-size:clamp(33px,10vw,47px);
+    font-weight:900;
+    line-height:1.05;
+    letter-spacing:1px;
+    background:linear-gradient(
+        180deg,
+        #fff9e5,
+        #ffdb91 30%,
+        #c48c39 55%,
+        #ffe4ad 80%
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    margin:13px 0 18px;
+    color:#ffb6c5;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+/* MAIN TELEGRAM BUTTON */
+
+.join{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    min-height:65px;
+    padding:15px 8px;
+    border:1px solid #ff9aaf;
+    border-radius:12px;
+    background:linear-gradient(
+        180deg,#ff4264,#e50035 50%,#a80026
+    );
+    color:#fff;
+    font-size:19px;
+    font-weight:900;
+    text-decoration:none;
+    text-shadow:0 2px 3px #0005;
+    box-shadow:
+    0 5px 0 #600016,
+    0 0 25px #ff003c70;
+    overflow:hidden;
+    transition:transform .15s;
+}
+
+.join svg{
+    width:29px;
+    height:29px;
+    fill:white;
+    flex-shrink:0;
+}
+
+.join::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:45%;
+    height:100%;
+    background:linear-gradient(
+        90deg,transparent,#ffffff80,transparent
+    );
+    transform:skewX(-25deg);
+    animation:shine 2.8s infinite;
+    pointer-events:none;
+}
+
+.join:active{
+    transform:scale(.97);
+}
+
+.join:focus-visible{
+    outline:3px solid white;
+    outline-offset:4px;
+}
+
+.join.highlight{
+    animation:buttonGlow 1.5s infinite alternate;
+}
+
+.note{
+    margin-top:13px;
+    color:#d0a7b1;
+    font-size:11px;
+}
+
+/* 30 SECOND TIMER */
+
+.timer-box{
+    margin:21px auto 0;
+    padding:15px;
+    border:1px solid #ff294940;
+    border-radius:12px;
+    background:#080205;
+}
+
+.timer-label{
+    color:#ffd17a;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.timer{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    margin:11px 0 13px;
+}
+
+.digit{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:43px;
+    height:48px;
+    border:1px solid #ff294945;
+    border-radius:7px;
+    background:linear-gradient(
+        180deg,#300610,#100207
+    );
+    color:#ffebd0;
+    font-size:29px;
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+}
+
+.colon{
+    color:#ff2949;
+    font-size:28px;
+    font-weight:900;
+}
+
+.track{
+    width:100%;
+    height:4px;
+    background:#ffffff12;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+#bar{
+    width:100%;
+    height:100%;
+    border-radius:10px;
+    background:linear-gradient(
+        90deg,#ff1744,#ffd17a
+    );
+    transition:width .3s linear;
+}
+
+/* FOOTER */
+
+.divider{
+    height:1px;
+    margin:19px 0 15px;
+    background:linear-gradient(
+        90deg,transparent,#d8ac60,transparent
+    );
+}
+
+.features{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    color:#f1cf9a;
+    font-size:11px;
+    font-weight:700;
+}
+
+.dot{
+    color:#ff2949;
+}
+
+.footer{
+    margin-top:16px;
+    color:#bca4ab;
+    font-size:9px;
+    line-height:1.7;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes shine{
+    0%{left:-100%}
+    65%,100%{left:150%}
+}
+
+@keyframes borderGlow{
+    from{box-shadow:0 0 15px #ff003c50}
+    to{box-shadow:0 0 35px #ff003c80}
+}
+
+@keyframes buttonGlow{
+    from{box-shadow:0 5px 0 #600016,0 0 20px #ff003c50}
+    to{box-shadow:0 5px 0 #600016,0 0 40px #ff003c90}
+}
+
+@media(max-width:360px){
+    .card{padding:23px 13px 20px}
+    .logo-ring{width:125px;height:125px}
+    .join{font-size:16px}
+    .digit{width:37px;height:43px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation:none!important;
+        transition:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <div class="royal">
+        ◆ THE CRICKET COMMUNITY ◆
+    </div>
+
+    <!-- CHANNEL LOGO -->
+
+    <div class="logo-ring">
+
+        <img src="logo.png"
+             class="logo"
+             alt="Shaurya Pratap"
+             width="140"
+             height="140"
+             onerror="this.style.display='none';document.getElementById('fallback').style.display='flex';">
+
+        <div class="fallback" id="fallback">
+            SP
+        </div>
+
+    </div>
+
+    <!-- CHANNEL NAME -->
+
+    <h1>SHAURYA<br>PRATAP</h1>
+
+    <div class="subtitle">
+        CRICKET ANALYSIS
+    </div>
+
+    <!-- TELEGRAM JOIN BUTTON -->
+
+    <a href="https://t.me/+b3URXyU-gLM4ODA9"
+       class="join"
+       id="joinBtn"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.8 2.8 2.9 10.1c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.9 5.8c.2.7.1 1 .8 1 .5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.9L23.1 4c.3-1.3-.5-1.7-1.3-1.2ZM9.4 12.8l9.4-5.9c.5-.3.9-.1.5.2l-7.7 7-.3 3.5-1.9-4.8Z"/>
+        </svg>
+
+        Join Telegram Channel
+
+    </a>
+
+    <div class="note">
+        Connect with our cricket community
+    </div>
+
+    <!-- COUNTDOWN TIMER -->
+
+    <div class="timer-box">
+
+        <div class="timer-label" id="timerLabel">
+            COMMUNITY SPOTLIGHT
+        </div>
+
+        <div class="timer">
+            <span class="digit">0</span>
+            <span class="digit">0</span>
+            <span class="colon">:</span>
+            <span class="digit" id="d1">3</span>
+            <span class="digit" id="d2">0</span>
+        </div>
+
+        <div class="track">
+            <div id="bar"></div>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="features">
+        <span>Match Insights</span>
+        <span class="dot">◆</span>
+        <span>Cricket Analysis</span>
+        <span class="dot">◆</span>
+        <span>Match Updates</span>
+    </div>
+
+    <div class="footer">
+        For informational and entertainment purposes.
+        <br>Match outcomes are not guaranteed.
+        <br><br>
+        © SHAURYA PRATAP
+    </div>
+
+</main>
+
+<script>
+
+const endTime = Date.now() + 30000;
+
+function updateTimer(){
+
+    const seconds = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    const value = String(seconds).padStart(2,"0");
+
+    document.getElementById("d1").textContent = value[0];
+    document.getElementById("d2").textContent = value[1];
+
+    document.getElementById("bar").style.width =
+        (seconds / 30 * 100) + "%";
+
+    if(seconds === 0){
+
+        clearInterval(countdown);
+
+        document.getElementById("timerLabel").textContent =
+            "EXPLORE OUR COMMUNITY";
+
+        document.getElementById("joinBtn")
+            .classList.add("highlight");
+
+    }
+
+}
+
+const countdown = setInterval(updateTimer,250);
+updateTimer();
+
+</script>
+
+</body>
+</html>
